@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="6.4" height="6.4" role="img" aria-label="Beyond Code Academy">
+<title>Beyond Code Academy</title>
+<path fill="#7F3AED" d="M15 0H49A15 15 0 0 1 64 15V49A15 15 0 0 1 49 64H15A15 15 0 0 1 0 49V15A15 15 0 0 1 15 0Z"/><path fill="#94CD01" d="M9 32H32V55H26.67V40.69L12.75 54.8L9 51.15L22.42 37.33H9Z"/><path fill="#FF4733" fill-rule="evenodd" d="M32 9H55V32H32ZM37.33 14.33V26.67H49.67V14.33Z"/>
+</svg>

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper font-sans text-ink antialiased; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.025em; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid theme('colors.violet.DEFAULT'); outline-offset: 3px; }
+  ::selection { background: theme('colors.lime.DEFAULT'); color: theme('colors.ink'); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-md bg-violet px-6 text-[15px] font-bold text-white transition-colors hover:bg-ink disabled:cursor-wait disabled:opacity-60; }
+  .btn-quiet { @apply inline-flex min-h-[48px] items-center justify-center rounded-md border-2 border-ink/15 bg-white px-6 text-[15px] font-bold text-ink transition-colors hover:border-ink; }
+  .sheet { @apply rounded-lg border border-line bg-white; }
+  .field { @apply mt-1.5 block min-h-[48px] w-full rounded-md border-2 border-line bg-white px-3.5 text-base text-ink transition-colors hover:border-ink/30 focus:border-violet focus:outline-none; }
+  .label { @apply block text-sm font-bold; }
+  .link { @apply font-bold text-violet underline decoration-2 underline-offset-4 hover:text-ink; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
