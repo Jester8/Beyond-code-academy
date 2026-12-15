@@ -1,12 +1,13 @@
 import Link from 'next/link';
-import { type Course, duration, lanes, type Lesson, type Module, moduleReady } from '@/lib/rules';
+import { canOpen, type Course, duration, lanes, type Lesson, type Module, moduleReady } from '@/lib/rules';
 import { Award, Book, Calendar, ChevronDown, FileText, HelpCircle, Lock, Play } from './icons';
 
 type Access = { enrolled: ReadonlySet<string>; preview: string | null };
 
 function Row({ course, module, lesson, access }: { course: Course; module: Module; lesson: Lesson; access: Access }) {
   const ready = lesson.ready && moduleReady(module);
-  const can = ready && (access.enrolled.has(course.code) || access.preview === lesson.id);
+  const joined = access.enrolled.has(course.code);
+  const can = ready && canOpen(course, lesson, joined);
   const Icon = lesson.video ? Play : FileText;
   const body = (
     <>
@@ -15,7 +16,7 @@ function Row({ course, module, lesson, access }: { course: Course; module: Modul
         <span className="block font-semibold leading-snug">{lesson.title}</span>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
           {lesson.video ? <span>Video{lesson.channel && `, ${lesson.channel}`}</span> : <span className="inline-flex items-center gap-1">Reading<HelpCircle className="h-3.5 w-3.5" />Quiz</span>}
-          {access.preview === lesson.id && !access.enrolled.has(course.code) && <span className="font-bold text-lime-deep">Free preview</span>}
+          {ready && !joined && (lesson.video ? <span className="font-bold text-lime-deep">Free to watch</span> : access.preview === lesson.id && <span className="font-bold text-lime-deep">Free preview</span>)}
           {!ready && <span>Being written</span>}
         </span>
       </span>

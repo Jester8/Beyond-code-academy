@@ -16,6 +16,8 @@ const HERO = {
   speaker: 'photo-1744973149714-46786187c6aa', // Lisa Marie Theck, unsplash.com/photos/j6QC0XoxMrE
   team: 'photo-1573164574511-73c773193279', // Christina @ wocintechchat.com, unsplash.com/photos/rg1y72eKw6o
   pair: 'photo-1645620766046-b129a9c5f658', // Francis Odeyemi, unsplash.com/photos/5WOySQOZ2t4
+  student: 'photo-1645620359081-60f4b3514cd7', // Francis Odeyemi, unsplash.com/photos/EcaydbA6Wxg
+  together: 'photo-1641759191629-cc107016e78a', // Francis Odeyemi, unsplash.com/photos/E2vYTaz-JvY
 };
 
 const WHY = [
@@ -45,7 +47,6 @@ export default function Home() {
   const [cohort, courses] = [COHORT, OPEN_COURSES];
   const find = (code: string) => findCourse(code)!;
   const example = find('DA101');
-  const videoCount = new Set(courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.video)).filter(Boolean))).size;
 
   return (
     <>
@@ -70,17 +71,16 @@ export default function Home() {
             </form>
             {cohort && <p className="mt-5 max-w-xl text-sm text-white/70">{cohort.name} opens {cohort.opens}. Data Analytics and Frontend Development are free with a promo code from Beyond Code 2027.</p>}
           </div>
-          <div className="relative grid h-[340px] grid-cols-[1.35fr_1fr] grid-rows-2 gap-3 sm:h-[500px]">
-            <div className="row-span-2 overflow-hidden rounded-2xl"><Photo id={HERO.learning} w={900} position="45% 40%" eager /></div>
-            <div className="overflow-hidden rounded-2xl"><Photo id={HERO.speaker} w={520} h={480} eager /></div>
-            <div className="overflow-hidden rounded-2xl"><Photo id={HERO.team} w={520} h={480} eager /></div>
-            <span className="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-lg"><Play className="h-4 w-4 text-violet" />{videoCount} free videos</span>
-            <span className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-lime px-3.5 py-2 text-sm font-bold text-ink shadow-lg"><Radio className="h-4 w-4" />Live classes</span>
-            <span className="absolute bottom-[calc(50%+1.25rem)] left-4 hidden items-center gap-2 rounded-full bg-tangerine px-3.5 py-2 text-sm font-bold text-ink shadow-lg sm:flex"><Megaphone className="h-4 w-4" />Marketing and sales in every course</span>
+          <div className="relative grid h-[380px] grid-cols-[1.2fr_1fr] grid-rows-6 gap-3 sm:h-[540px]">
+            <div className="row-span-4 overflow-hidden rounded-2xl"><Photo id={HERO.learning} w={900} position="45% 40%" eager /></div>
+            <div className="row-span-2 overflow-hidden rounded-2xl"><Photo id={HERO.speaker} w={520} h={360} eager /></div>
+            <div className="row-span-4 overflow-hidden rounded-2xl"><Photo id={HERO.student} w={620} position="50% 35%" eager /></div>
+            <div className="row-span-2 overflow-hidden rounded-2xl"><Photo id={HERO.team} w={620} h={360} eager /></div>
+            <span className="absolute left-4 top-[calc(66.6%-0.75rem)] flex -translate-y-full items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-bold text-ink shadow-lg"><Play className="h-4 w-4 text-violet" />Free videos</span>
           </div>
         </div>
         <dl className="wrap grid grid-cols-3 border-t border-white/10 py-6 text-center sm:text-left">
-          {[[CATEGORIES.length, 'fields of tech'], [videoCount, 'free videos'], ['Weekly', 'live classes with tutors']].map(([n, label]) => (
+          {[[CATEGORIES.length, 'fields of tech'], ['Free', 'videos from trusted teachers'], ['Weekly', 'live classes with tutors']].map(([n, label]) => (
             <div key={label} className="flex flex-col-reverse"><dt className="text-sm text-white/60">{label}</dt><dd className="text-3xl font-extrabold tabular-nums text-white sm:text-4xl">{n}</dd></div>
           ))}
         </dl>
@@ -164,27 +164,31 @@ export default function Home() {
       </section>
 
       <section className="wrap pt-16 sm:pt-24" aria-labelledby="faq">
-        <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-          <div>
+        <div className="mx-auto max-w-3xl">
+          <div className="text-center">
             <h2 id="faq" className="text-3xl font-extrabold sm:text-5xl">Questions people ask</h2>
             <p className="mt-3 text-lg text-muted">Something else on your mind? Ask in any live class.</p>
           </div>
-          <div className="divide-y divide-line rounded-xl bg-white px-6 shadow-sm">
-            {FAQ.map(([q, a]) => (
-              <details key={q} className="group py-1">
-                <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
-                  {q}<ChevronDown className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="pb-5 leading-relaxed text-muted">{a}</p>
-              </details>
-            ))}
+          <div className="relative mt-10">
+            <div aria-hidden="true" className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-violet/45 via-lime/30 to-tangerine/35 blur-3xl" />
+            <div className="relative divide-y divide-line rounded-2xl bg-white px-6 shadow-[0_0_0_1px_rgba(127,58,237,0.08),0_20px_60px_-10px_rgba(127,58,237,0.25)] sm:px-8">
+              {FAQ.map(([q, a]) => (
+                <details key={q} className="group py-1">
+                  <summary className="flex min-h-[56px] cursor-pointer list-none items-center justify-between gap-4 text-lg font-extrabold [&::-webkit-details-marker]:hidden">
+                    {q}<ChevronDown className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-5 leading-relaxed text-muted">{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       <section className="wrap pt-16 sm:pt-24" aria-labelledby="start">
         <div className="relative overflow-hidden rounded-2xl bg-violet px-6 py-12 text-white sm:px-12 sm:py-16">
-          <svg viewBox="0 0 64 64" className="absolute -right-10 -top-10 h-64 w-64 opacity-25 sm:h-80 sm:w-80" aria-hidden="true"><path fill="#FF4733" fillRule="evenodd" d="M32 9h23v23H32ZM37.3 14.3v12.4h12.4V14.3Z" /><path fill="#94CD01" d="M9 32h23v23h-5.3V40.7L12.8 54.6 9 50.9l13.4-13.6H9Z" /></svg>
+          <div className="absolute inset-0" aria-hidden="true"><Photo id={HERO.together} w={1600} position="50% 40%" sizes="100vw" /></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-violet via-violet/85 to-violet/40" aria-hidden="true" />
           <h2 id="start" className="relative max-w-2xl text-3xl font-extrabold leading-tight sm:text-5xl">Start this week. Finish with a skill you can sell.</h2>
           <p className="relative mt-4 max-w-xl text-lg text-white/85">Pick a course, save a seat in a live class and take your first lesson today.</p>
           <div className="relative mt-8 flex flex-wrap gap-3">

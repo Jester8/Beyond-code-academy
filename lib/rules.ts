@@ -25,6 +25,9 @@ export const openLessons = (c: Course) => c.modules.filter(moduleReady).flatMap(
 /** The lesson anyone can read without an account. */
 export const previewLesson = (c: Course) => openLessons(c)[0];
 
+/** Videos are free to watch for everyone, with or without an account. Readings and quizzes open once you join (except the first). */
+export const canOpen = (c: Course, lesson: Lesson, joined: boolean) => joined || !!lesson.video || previewLesson(c)?.id === lesson.id;
+
 export function progress(c: Course, done: Done) {
   const all = c.modules.flatMap((m) => m.lessons);
   const finished = all.filter((l) => done.has(l.id)).length;

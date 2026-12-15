@@ -29,6 +29,14 @@ Open http://localhost:3100.
 | `npm run build` | Production build (every course and lesson page is built ahead of time) |
 | `npm run brand` | Makes the logo files again |
 
+## Who can see what
+
+- Every video lesson is free to watch, with or without an account. After 4 minutes of watching
+  without an account (counted across all videos on that device), the video pauses and a popup asks
+  the visitor to create a free account. "Not now" closes it; it comes back after each further 4
+  minutes. Change the time with `GUEST_LIMIT` in `components/video-lesson.tsx`.
+- Readings and quizzes open once a student joins the course, except the first lesson, which anyone can try.
+
 ## What saving in the browser means
 
 - An account lives on the phone or laptop where it was made. Progress does not follow a student
@@ -72,8 +80,9 @@ see a "Join now" button from 15 minutes before the start. Times are Nigerian tim
   sell access to them. Replace them with Beyond Code's own videos before charging.
 - Photos are free under the Unsplash License and loaded from Unsplash: sign-up by
   [Francis Odeyemi](https://unsplash.com/photos/5WOySQOZ2t4), sign-in by [Surface](https://unsplash.com/photos/8HPLpr3hebU),
-  home page by [Iwaria Inc.](https://unsplash.com/photos/M7ALc3UuX_g), [Lisa Marie Theck](https://unsplash.com/photos/j6QC0XoxMrE)
-  and [Christina @ wocintechchat.com](https://unsplash.com/photos/rg1y72eKw6o).
+  home page by [Iwaria Inc.](https://unsplash.com/photos/M7ALc3UuX_g), [Lisa Marie Theck](https://unsplash.com/photos/j6QC0XoxMrE),
+  [Christina @ wocintechchat.com](https://unsplash.com/photos/rg1y72eKw6o) and Francis Odeyemi
+  ([1](https://unsplash.com/photos/EcaydbA6Wxg), [2](https://unsplash.com/photos/E2vYTaz-JvY), [3](https://unsplash.com/photos/5WOySQOZ2t4)).
 - The reviews on the home page are samples with made-up names (`components/reviews.tsx`). Replace them
   with real student reviews, with permission, before launch.
 
