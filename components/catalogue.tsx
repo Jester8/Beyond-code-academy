@@ -7,9 +7,9 @@ import { FieldIcon } from './field-icon';
 import { Grid } from './icons';
 
 /** Every course, filtered by field and by what people type. */
-export function Catalogue({ courses, categories, start = 'All' }: { courses: Course[]; categories: readonly string[]; start?: string }) {
+export function Catalogue({ courses, categories, start = 'All', search = '' }: { courses: Course[]; categories: readonly string[]; start?: string; search?: string }) {
   const [field, setField] = useState(categories.includes(start) ? start : 'All');
-  const [typed, setTyped] = useState('');
+  const [typed, setTyped] = useState(search);
   const chips = useRef<HTMLDivElement>(null);
   // on phones the chips scroll sideways: keep the chosen one in view
   useEffect(() => {

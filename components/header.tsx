@@ -9,7 +9,7 @@ export async function Header() {
   return (
     <header className="border-b border-line bg-white">
       <div className="wrap flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-3">
-        <Link href={user ? '/dashboard' : '/'} aria-label="Beyond Code Academy, home" className="flex items-center">
+        <Link href="/" aria-label="Beyond Code Academy, home" className="flex items-center">
           <AcademyLogo />
         </Link>
         <nav aria-label="Main" className="flex items-center gap-5 text-[15px]">

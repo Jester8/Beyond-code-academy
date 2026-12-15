@@ -66,6 +66,8 @@ on your computer run `npm run db:reset`.
   [Francis Odeyemi](https://unsplash.com/photos/5WOySQOZ2t4), sign-in by [Surface](https://unsplash.com/photos/8HPLpr3hebU),
   home page by [Iwaria Inc.](https://unsplash.com/photos/M7ALc3UuX_g), [Lisa Marie Theck](https://unsplash.com/photos/j6QC0XoxMrE)
   and [Christina @ wocintechchat.com](https://unsplash.com/photos/rg1y72eKw6o).
+- The reviews on the home page are samples with made-up names (`components/reviews.tsx`). Replace them
+  with real student reviews, with permission, before launch.
 - Sign-up asks for date of birth, gender and state. Tell students why in your privacy notice, and
   only use these for planning and reporting.
 
