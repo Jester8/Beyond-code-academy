@@ -9,9 +9,9 @@
     "start": "next start -p 3100",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "db:setup": "node scripts/setup.ts",
+    "db:setup": "node --env-file-if-exists=.env scripts/setup.ts",
     "db:reset": "node scripts/reset.ts",
-    "admin": "node scripts/admin.ts",
+    "admin": "node --env-file-if-exists=.env scripts/admin.ts",
     "brand": "node scripts/brand.mjs"
   },
   "dependencies": {
