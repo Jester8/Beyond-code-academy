@@ -1,8 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useTransition } from 'react';
-import { markWatched } from '@/app/actions';
+import { useState } from 'react';
+import { finishLesson } from '@/lib/store';
 
 export function VideoPlayer({ id, title }: { id: string; title: string }) {
   return (
@@ -25,7 +25,6 @@ export function MarkWatched({ course, lesson, done, minutes, joined, signedIn, n
 }) {
   const [finished, setFinished] = useState(done);
   const [error, setError] = useState('');
-  const [pending, start] = useTransition();
   const long = minutes >= 120;
   return (
     <section aria-labelledby="watched" className="sheet mt-8 p-5 sm:p-7" aria-live="polite">
@@ -48,9 +47,9 @@ export function MarkWatched({ course, lesson, done, minutes, joined, signedIn, n
             {long ? 'This is a long course. Watch it over several days, take notes as you go, and come back here when you reach the end.' : 'Take a note of one thing you will use this week, then mark the lesson as finished.'}
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-4">
-            <button type="button" className="btn" disabled={pending}
-              onClick={() => start(async () => { const r = await markWatched(course, lesson); if (r.ok) setFinished(true); else setError(r.error ?? 'Please try again.'); })}>
-              {pending ? 'Saving' : 'I have watched it'}
+            <button type="button" className="btn"
+              onClick={() => { if (finishLesson(lesson)) setFinished(true); else setError('Sign in again to save your progress.'); }}>
+              I have watched it
             </button>
             {error && <p role="alert" className="font-semibold text-tangerine-deep">{error}</p>}
           </div>

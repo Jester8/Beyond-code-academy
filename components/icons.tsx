@@ -43,7 +43,8 @@ export const Handshake = ({ className }: P) => <svg {...base(className)}><path d
 export const ChevronDown = ({ className }: P) => <svg {...base(className)}><path d="m6 9 6 6 6-6" /></svg>;
 export const Plus = ({ className }: P) => <svg {...base(className)}><path d="M12 5v14M5 12h14" /></svg>;
 export const HelpCircle = ({ className }: P) => <svg {...base(className)}><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01" /></svg>;
-export const External = ({ className }: P) => <svg {...base(className)}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>;
+export const Info = ({ className }: P) => <svg {...base(className)}><circle cx="12" cy="12" r="9" /><path d="M12 11v5.5M12 7.5h.01" /></svg>;
+export const External =({ className }: P) => <svg {...base(className)}><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>;
 export const Briefcase = ({ className }: P) => <svg {...base(className)}><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" /></svg>;
 export const Star = ({ className }: P) => <svg {...base(className)}><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8Z" fill="currentColor" /></svg>;
 export const Search = ({ className }: P) => <svg {...base(className)}><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>;

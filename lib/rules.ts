@@ -134,6 +134,12 @@ export function cleanCode(input: string) {
   return s.length === 12 ? `${s.slice(0, 4)}-${s.slice(4, 8)}-${s.slice(8)}` : s;
 }
 
+/**
+ * With no server there is no list of codes to check against, so the site accepts any code in the
+ * Beyond Code 2027 format (BC27- and eight letters or digits we use). Each code works once per account.
+ */
+export const isPromoCode = (code: string) => new RegExp(`^BC27-[${LETTERS}]{4}-[${LETTERS}]{4}$`).test(code);
+
 export const isEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) && s.length <= 254;
 
 /** Only ever send people back to a page on this site. */

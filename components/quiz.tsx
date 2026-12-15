@@ -1,17 +1,23 @@
 'use client';
 
 import Link from 'next/link';
-import { useState, useTransition } from 'react';
-import { checkQuiz, type QuizResult } from '@/app/actions';
+import { useState } from 'react';
+import type { Question } from '@/lib/courses';
+import { finishLesson } from '@/lib/store';
 
-type Question = { id: string; prompt: string; options: string[] };
+type QuizResult = { passed: boolean; saved: boolean; marks: Record<string, { right: boolean; why: string }>; error?: string };
 
-export function Quiz({ course, lesson, questions, done, signedIn, next }: {
-  course: string; lesson: string; questions: Question[]; done: boolean; signedIn: boolean; next: { href: string; label: string };
+export function Quiz({ course, lesson, questions, done, joined, signedIn, next }: {
+  course: string; lesson: string; questions: Question[]; done: boolean; joined: boolean; signedIn: boolean; next: { href: string; label: string };
 }) {
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [result, setResult] = useState<QuizResult | null>(null);
-  const [pending, start] = useTransition();
+  const pending = false;
+  const check = () => {
+    const marks = Object.fromEntries(questions.map((q) => [q.id, { right: picked[q.id] === q.answer, why: q.why }]));
+    const passed = questions.length > 0 && Object.values(marks).every((m) => m.right);
+    setResult({ passed, saved: passed && joined && finishLesson(lesson), marks });
+  };
   const passed = result?.passed ?? false;
   const answered = questions.filter((q) => picked[q.id] !== undefined).length;
 
@@ -61,9 +67,9 @@ export function Quiz({ course, lesson, questions, done, signedIn, next }: {
           <>
             <button
               type="button" className="btn" disabled={pending || answered < questions.length}
-              onClick={() => start(async () => setResult(await checkQuiz(course, lesson, picked)))}
+              onClick={check}
             >
-              {pending ? 'Checking' : 'Check my answers'}
+              Check my answers
             </button>
             {answered < questions.length && <p className="text-sm text-muted">{answered} of {questions.length} answered</p>}
             {result?.error && <p role="alert" className="font-semibold text-tangerine-deep">{result.error}</p>}

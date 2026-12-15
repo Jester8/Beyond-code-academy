@@ -1,9 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
-  // the Academy is its own app inside the event site's repository
   turbopack: { root: import.meta.dirname },
-  serverExternalPackages: ['@electric-sql/pglite', 'postgres'],
   poweredByHeader: false,
   async headers() {
     return [

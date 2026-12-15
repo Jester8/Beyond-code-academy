@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { COURSES } from '../db/catalogue.ts';
-import { checkPassword, hashPassword } from '../lib/password.ts';
-import { cleanCode, CODE_SPACE, type Course, examNeeds, formatCode, lanes, moduleReady, nextStep, progress, publishProblems, QUESTIONS, safePath, suggest } from '../lib/rules.ts';
+import { ALL_COURSES, findCourse, lessonText } from '../lib/courses.ts';
+import { upcoming, WEEKLY } from '../lib/live.ts';
+import { cleanCode, CODE_SPACE, type Course, examNeeds, formatCode, isMeetingLink, isPromoCode, lanes, moduleReady, nextStep, openLessons, progress, publishProblems, QUESTIONS, safePath, suggest } from '../lib/rules.ts';
 
 const lesson = (id: string, ready = true) => ({ id, position: 1, title: id, minutes: 5, ready, video: null, channel: null });
 const course = (code: string, kind: Course['kind'], weeks: string[][], companions: string[] = [], ready = true): Course => ({
@@ -72,11 +73,36 @@ test('people are only sent back to pages on this site', () => {
   for (const bad of ['https://evil.test', '//evil.test', '/\\evil.test', 'javascript:alert(1)', null]) assert.equal(safePath(bad), '/dashboard');
 });
 
-test('passwords are checked, and an unknown account never matches', async () => {
-  const stored = await hashPassword('correct horse');
-  assert.equal(await checkPassword('correct horse', stored), true);
-  assert.equal(await checkPassword('wrong horse', stored), false);
-  assert.equal(await checkPassword('anything', null), false);
+test('promo codes are accepted in the Beyond Code 2027 format only', () => {
+  const code = formatCode([1, 2, 3, 4, 5, 6, 7, 8]);
+  assert.equal(isPromoCode(code), true);
+  assert.equal(isPromoCode(cleanCode(code.toLowerCase().replaceAll('-', ''))), true);
+  for (const bad of ['', 'BC27-0000-0000', 'BC26-2345-6789', 'BC27-2345-678', 'hello']) assert.equal(isPromoCode(bad), false, bad);
+});
+
+test('courses are built from the code files, with no database', () => {
+  assert.equal(ALL_COURSES.length, COURSES.length);
+  const ids = ALL_COURSES.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.id)));
+  assert.equal(new Set(ids).size, ids.length, 'lesson ids are unique');
+  for (const c of ALL_COURSES) for (const l of openLessons(c)) {
+    const text = lessonText(l.id);
+    assert.ok(text && (text.video || (text.body && text.questions.length)), `${c.code} ${l.id}`);
+  }
+  assert.equal(findCourse('da101')?.code, 'DA101');
+});
+
+test('live classes repeat weekly, point at real courses and never show an ended class', () => {
+  for (const w of WEEKLY) {
+    assert.ok(!w.course || findCourse(w.course), w.key);
+    assert.ok(!w.link || isMeetingLink(w.link), w.key);
+  }
+  const now = new Date('2027-04-07T17:50:00Z'); // a Wednesday, 6:50pm in Lagos
+  const list = upcoming({ now });
+  assert.equal(list.length, WEEKLY.length * 2 - 1, 'two weeks, less the class that has ended today');
+  assert.ok(list.every((l) => l.state !== 'ended'));
+  assert.deepEqual(list.map((l) => l.startsAt.getTime()), list.map((l) => l.startsAt.getTime()).toSorted((a, b) => a - b));
+  assert.equal(list[0].state, 'soon', 'office hours at 7pm: the link opens 15 minutes before');
+  assert.ok(upcoming({ now, course: 'FE101' }).every((l) => l.courseCode === 'FE101'));
 });
 
 test('every video in the catalogue was checked, and every pairing points to a real course', async () => {

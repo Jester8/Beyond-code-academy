@@ -6,9 +6,9 @@ import { Photo } from '@/components/photo';
 import { Reviews } from '@/components/reviews';
 import { Track } from '@/components/track';
 import { CATEGORIES } from '@/db/catalogue';
-import { loadCourses, openCohort } from '@/lib/learning';
+import { StartLink } from '@/components/account-nav';
+import { COHORT, findCourse, OPEN_COURSES } from '@/lib/courses';
 import { coverVideo } from '@/lib/rules';
-import { currentUser } from '@/lib/session';
 
 const FEATURED = ['DA101', 'FE101', 'UX101', 'AU101', 'CY101', 'MK103'];
 const HERO = {
@@ -36,15 +36,14 @@ const FAQ = [
   ['Is it really free?', 'Most courses are free. A few, such as Data Analytics and Frontend Development, are ₦0 with a promo code from Beyond Code 2027. There are no hidden fees.'],
   ['Do I need a laptop?', 'You can watch lessons and take quizzes on a phone. For coding and design projects a laptop helps a lot; a shared or borrowed one is fine.'],
   ['How much time does it take?', 'Each course page shows how many weeks it runs and the hours per week. Most people study a few hours a week alongside work or school.'],
-  ['How do live classes work?', 'Tutors schedule classes on the Live classes page. Save a seat, and the join link appears 15 minutes before the start. All times are Lagos time (WAT).'],
+  ['How do live classes work?', 'Classes run every week and are listed on the Live classes page. Save a seat, and the join link appears 15 minutes before the start. All times are Lagos time (WAT).'],
   ['Who teaches the courses?', 'Lessons use videos from trusted free teachers such as freeCodeCamp, put in order with readings and quizzes. Beyond Code tutors run the live classes and review your project.'],
   ['Will I get a certificate?', 'You finish with a project you can show clients and employers. Certificates are coming for the first group of students.'],
 ];
 
-export default async function Home() {
-  const [all, cohort, user] = await Promise.all([loadCourses(), openCohort(), currentUser()]);
-  const courses = all.filter((c) => c.status === 'open');
-  const find = (code: string) => all.find((c) => c.code === code)!;
+export default function Home() {
+  const [cohort, courses] = [COHORT, OPEN_COURSES];
+  const find = (code: string) => findCourse(code)!;
   const example = find('DA101');
   const videoCount = new Set(courses.flatMap((c) => c.modules.flatMap((m) => m.lessons.map((l) => l.video)).filter(Boolean))).size;
 
@@ -61,7 +60,7 @@ export default async function Home() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/courses" className="btn group bg-lime text-ink hover:bg-white">Browse free courses<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link>
-              <Link href={user ? '/dashboard' : '/sign-up'} className="btn border-2 border-white/25 bg-transparent hover:border-white hover:bg-transparent">{user ? 'Go to my learning' : 'Create your account'}</Link>
+              <StartLink className="btn border-2 border-white/25 bg-transparent hover:border-white hover:bg-transparent" />
             </div>
             <form action="/courses" role="search" className="mt-6 flex max-w-xl items-center gap-2 rounded-xl bg-white/10 p-1.5 ring-1 ring-white/15 focus-within:ring-lime">
               <Search className="ml-2.5 h-5 w-5 shrink-0 text-white/60" />
@@ -190,7 +189,7 @@ export default async function Home() {
           <p className="relative mt-4 max-w-xl text-lg text-white/85">Pick a course, save a seat in a live class and take your first lesson today.</p>
           <div className="relative mt-8 flex flex-wrap gap-3">
             <Link href="/courses" className="btn group bg-lime text-ink hover:bg-white">Browse free courses<ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" /></Link>
-            <Link href={user ? '/dashboard' : '/sign-up'} className="btn border-2 border-white/40 bg-transparent hover:border-white hover:bg-transparent">{user ? 'Go to my learning' : 'Create your account'}</Link>
+            <StartLink className="btn border-2 border-white/40 bg-transparent hover:border-white hover:bg-transparent" />
           </div>
         </div>
       </section>

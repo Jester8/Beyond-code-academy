@@ -3,8 +3,12 @@
 The learning platform for Beyond Code. Every tech course comes with the marketing and sales
 courses that suit that kind of product: **learn the skill, learn how to sell it.**
 
-This is a working demo: 73 courses in 12 fields, built from 162 free YouTube videos, with live
-classes run by tutors and a student dashboard that tracks progress, time learned and streaks.
+This is a working demo: 73 courses in 12 fields, built from 162 free YouTube videos, with weekly
+live classes and a student dashboard that tracks progress, time learned and streaks.
+
+**There is no database and no server code.** Courses come from files in `db/`, and each
+student's account and progress are saved in their own browser (localStorage). It runs on Vercel
+with no settings at all.
 
 ## Run it on your computer
 
@@ -15,47 +19,51 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3100. With no `DATABASE_URL`, data is kept in `.data/academy` on your computer.
-Demo accounts and the promo code are in `db/demo.ts`.
+Open http://localhost:3100.
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the Academy on port 3100 |
-| `npm test` | Runs the checks on the course rules, sign-in and catalogue |
+| `npm test` | Runs the checks on the course rules, catalogue and live timetable |
 | `npm run typecheck` | Checks the TypeScript |
-| `npm run build` | Production build |
-| `npm run db:reset` | Wipes the local data and loads the courses again (stop `npm run dev` first; never runs online) |
+| `npm run build` | Production build (every course and lesson page is built ahead of time) |
+| `npm run brand` | Makes the logo files again |
 
-After updating the code on the live site, run `npm run db:setup` once: it adds new tables and
-columns (for example date of birth and live classes) without touching existing data.
+## What saving in the browser means
 
-Courses are only added, never overwritten, so after changing `db/catalogue.ts` or `db/content.ts`
-on your computer run `npm run db:reset`.
+- An account lives on the phone or laptop where it was made. Progress does not follow a student
+  to another device, and clearing the browser's data deletes it.
+- Nobody, including the Beyond Code team, can see who signed up or how far they got.
+- There is no admin area, no password reset and no Google sign-in.
+- Promo codes are checked only for their format (`BC27-XXXX-XXXX`, using the letters and digits
+  in `lib/rules.ts`), and each code works once per account. With no server there is no list of
+  real codes to check against, so anyone who knows the format can join DA101 and FE101.
+- Live class seats are saved for that student only; the site does not count seats across students.
 
-## Settings (`.env`, see `.env.example`)
-
-- `DATABASE_URL`: Postgres connection string for the live site (for example Supabase).
-- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: switch on "Continue with Google". Create a
-  Web application OAuth client in the Google Cloud console and add the redirect URI
-  `<APP_URL>/auth/google/callback`. Until both are set, the button tells people to use their email.
-- `APP_URL`: the Academy's public address, used for the Google redirect.
+To share progress across devices, see student lists, or check real promo codes, the Academy
+needs a database again.
 
 ## Where things are
 
 | Path | What |
 | --- | --- |
 | `db/catalogue.ts` | Every field and course, and which marketing and sales courses go with each field |
-| `db/content.ts` | The written lessons and quizzes (DA101, FE101, MK101, SL101, AI101) |
+| `db/content.ts` | The written lessons and quizzes (DA101, FE101, MK101, SL101, AI101), and the open cohort |
 | `db/videos.json` | Every YouTube video used: title, channel and length, all checked to play when embedded |
-| `db/schema.sql` | Database tables |
+| `lib/courses.ts` | Builds the courses and lessons from the files above |
+| `lib/store.ts` | Accounts, joined courses, finished lessons and live class seats, saved in the browser |
 | `lib/rules.ts` | Progress, the two-lane week plan, exam rules, promo codes, onboarding suggestions |
-| `lib/google.ts` | Google sign-in (OpenID Connect with PKCE) |
-| `lib/live.ts`, `app/live/` | Live classes: tutors schedule, students save a seat, the join link opens 15 minutes before |
-| `components/curriculum.tsx` | The week-by-week curriculum on each course page |
-| `app/dashboard/` | The student dashboard |
-| `app/` | Pages: home, all courses, course, lesson, dashboard, sign-in, sign-up, welcome, admin |
+| `lib/live.ts` | The weekly live class timetable. Add each class's meeting link here |
+| `components/` | Parts of pages; `dashboard.tsx`, `lesson.tsx`, `course-join.tsx` and `account-forms.tsx` read the browser's saved data |
+| `app/` | Pages: home, all courses, course, lesson, dashboard, live classes, sign-in, sign-up, welcome |
 | `public/brand/` | Logo files (SVG and PNG). Made by `npm run brand` (`scripts/brand.mjs`); rules in `docs/brand-guidelines.pdf` |
 | `docs/research.md` | What we learned from Coursera, Udemy and other platforms |
+
+## Live classes
+
+The timetable in `lib/live.ts` repeats every week, so it never runs out of dates. Each class has a
+`link` that starts empty. Put the Google Meet, Zoom or Teams link there: students who saved a seat
+see a "Join now" button from 15 minutes before the start. Times are Nigerian time (WAT).
 
 ## Before charging money
 
@@ -68,10 +76,8 @@ on your computer run `npm run db:reset`.
   and [Christina @ wocintechchat.com](https://unsplash.com/photos/rg1y72eKw6o).
 - The reviews on the home page are samples with made-up names (`components/reviews.tsx`). Replace them
   with real student reviews, with permission, before launch.
-- Sign-up asks for date of birth, gender and state. Tell students why in your privacy notice, and
-  only use these for planning and reporting.
 
 ## Not built yet
 
-Lesson editor for tutors, password reset emails, final exams and projects, certificates,
-payments, recordings of live classes, and email reminders before a live class.
+Accounts that work across devices, an admin area, lesson editor for tutors, final exams and
+projects, certificates, payments, recordings of live classes, and email reminders.
